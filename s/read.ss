@@ -1675,8 +1675,13 @@
                     (and ($port-flags-set? ip (constant port-flag-char-positions))
                          (port-has-port-position? ip)
                          (port-position ip)))])
-        (let ([rcb (make-rcb ip sfd (and a? sfd fp #t) who)] [tb ""] [bfp fp] [it #f])
-          (call-with-token rd-top-level)))))
+        ((read-handler) ip sfd a? fp))))
+  (set-who! default-read-handler
+    (lambda (ip sfd a? fp)
+      (let ([rcb (make-rcb ip sfd (and a? sfd fp #t) who)] [tb ""] [bfp fp] [it #f])
+        (call-with-token rd-top-level))))
+  (set! read-handler
+    (make-parameter default-read-handler))
   (set-who! get-datum
     (lambda (ip)
       (unless (and (input-port? ip) (textual-port? ip))
