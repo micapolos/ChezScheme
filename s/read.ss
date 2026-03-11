@@ -1703,6 +1703,14 @@
       (unless (and (integer? fp) (exact? fp) (>= fp 0))
         ($oops who "~s is not a valid file position" fp))
       (do-read who ip sfd #t fp)))
+  (set-who! default-make-read-handler
+    (lambda (ip sfd fp)
+      (lambda ()
+        (let-values ([(x new-fp) (do-read who ip sfd #t fp)])
+          (set! fp new-fp)
+          x))))
+  (set! make-read-handler
+    (make-parameter default-make-read-handler))
   (set! $make-read
     (lambda (ip sfd fp)
       (define who 'read)
@@ -1710,10 +1718,7 @@
         ($oops who "~s is not a textual input port" ip))
       (unless (or (not sfd) (source-file-descriptor? sfd))
         ($oops who "~s is not a source-file descriptor" sfd))
-      (lambda ()
-        (let-values ([(x new-fp) (do-read who ip sfd #t fp)])
-          (set! fp new-fp)
-          x)))))
+      ((make-read-handler) ip sfd fp))))
 
 (set! $open-source-file
   (lambda (sfd)
