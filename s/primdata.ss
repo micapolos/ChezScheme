@@ -1302,7 +1302,7 @@
   (default-exception-handler [sig [(ptr) -> (void)]] [flags unrestricted])
   (default-make-read-handler [sig [(textual-input-port sfd uint) -> (ptr)]] [flags])
   (default-prompt-and-read [sig [(sub-integer) -> (ptr)]] [flags])
-  (default-read-handler [sig [(textual-input-port sfd uint boolean uint) -> (ptr uint)]] [flags])
+  (default-read-handler [sig [(textual-input-port sfd boolean uint) -> (ptr uint)]] [flags])
   (define-top-level-syntax [sig [(symbol ptr) (symbol ptr environment) -> (void)]] [flags true])
   (define-top-level-value [sig [(symbol ptr) (symbol ptr environment) -> (void)]] [flags true])
   (delete-directory [sig [(pathname) (pathname ptr) -> (ptr)]] [flags])
